@@ -1,0 +1,197 @@
+```html
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Otto ESP32 Controller</title>
+
+<style>
+body{
+    background:#121212;
+    color:white;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    margin:0;
+    padding:15px;
+}
+
+h1{
+    color:#00e5ff;
+}
+
+.section{
+    margin:20px auto;
+    max-width:500px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+button{
+    border:none;
+    border-radius:15px;
+    padding:18px;
+    font-size:18px;
+    background:#1f1f1f;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#00bcd4;
+}
+
+.stop{
+    background:#ff4444;
+}
+
+.special{
+    background:#673ab7;
+}
+
+.sensor{
+    background:#009688;
+}
+</style>
+
+<script>
+
+// CHANGE THIS TO YOUR ESP32 IP ADDRESS
+const ESP_IP = "192.168.1.5";
+
+function sendCommand(cmd)
+{
+    fetch(`http://${ESP_IP}/${cmd}`)
+    .catch(err => console.log(err));
+}
+
+</script>
+
+</head>
+
+<body>
+
+<h1>🤖 Otto ESP32</h1>
+
+<div class="section">
+
+<h2>Movement</h2>
+
+<div class="grid">
+
+<div></div>
+<button onclick="sendCommand('forward')">⬆</button>
+<div></div>
+
+<button onclick="sendCommand('left')">⬅</button>
+<button class="stop" onclick="sendCommand('stop')">⏹</button>
+<button onclick="sendCommand('right')">➡</button>
+
+<div></div>
+<button onclick="sendCommand('backward')">⬇</button>
+<div></div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Dance Moves</h2>
+
+<div class="grid">
+
+<button class="special"
+onclick="sendCommand('dance')">
+💃 Dance
+</button>
+
+<button class="special"
+onclick="sendCommand('jump')">
+🦘 Jump
+</button>
+
+<button class="special"
+onclick="sendCommand('swing')">
+🎵 Swing
+</button>
+
+<button class="special"
+onclick="sendCommand('jitter')">
+⚡ Jitter
+</button>
+
+<button class="special"
+onclick="sendCommand('moonleft')">
+🌙 Left
+</button>
+
+<button class="special"
+onclick="sendCommand('moonright')">
+🌙 Right
+</button>
+
+<button class="special"
+onclick="sendCommand('flapleft')">
+🪽 Flap L
+</button>
+
+<button class="special"
+onclick="sendCommand('flapright')">
+🪽 Flap R
+</button>
+
+<button class="special"
+onclick="sendCommand('shakeleft')">
+🦵 Shake
+</button>
+
+<button class="special"
+onclick="sendCommand('bendleft')">
+↙ Bend L
+</button>
+
+<button class="special"
+onclick="sendCommand('bendright')">
+↘ Bend R
+</button>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>Functions</h2>
+
+<div class="grid">
+
+<button class="sensor"
+onclick="sendCommand('birthday')">
+🎂 Birthday
+</button>
+
+<button class="sensor"
+onclick="sendCommand('obstacle')">
+🚧 Obstacle
+</button>
+
+<button class="sensor"
+onclick="sendCommand('normal')">
+🏠 Normal
+</button>
+
+</div>
+
+</div>
+
+</body>
+</html>
+```
